@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quy đổi 6000</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f4f6f9;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    p.sub { margin: 0 0 18px; color: #6b7280; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    label { display: block; font-size: 12px; color: #374151; margin-bottom: 4px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 12px 10px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+    }
+    input:focus { border-color: #2563eb; }
+    .result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #eff6ff;
+      text-align: center;
+    }
+    .result .label { font-size: 12px; color: #1d4ed8; font-weight: 600; }
+    .result .value { font-size: 32px; font-weight: 800; color: #1e3a8a; margin: 4px 0; }
+    .result .formula { font-size: 12px; color: #4b5563; }
+    button {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #e5e7eb;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Khối lượng quy đổi</h1>
+    <p class="sub">Công thức: (Dài × Rộng × Cao) ÷ 6000 (cm → kg)</p>
+
+    <div class="grid">
+      <div>
+        <label for="l">Dài (cm)</label>
+        <input id="l" type="text" inputmode="decimal" placeholder="0" autofocus />
+      </div>
+      <div>
+        <label for="w">Rộng (cm)</label>
+        <input id="w" type="text" inputmode="decimal" placeholder="0" />
+      </div>
+      <div>
+        <label for="h">Cao (cm)</label>
+        <input id="h" type="text" inputmode="decimal" placeholder="0" />
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">KẾT QUẢ QUY ĐỔI</div>
+      <div class="value" id="out">0 kg</div>
+      <div class="formula" id="formula">0 × 0 × 0 ÷ 6000 = 0</div>
+    </div>
+
+    <button type="button" id="clearBtn">Xóa nhanh</button>
+  </div>
+
+  <script>
+    const ids = ['l', 'w', 'h'];
+    const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    const out = document.getElementById('out');
+    const formula = document.getElementById('formula');
+
+    function parseNum(v) {
+      const n = parseFloat(String(v || '').replace(',', '.'));
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function calc() {
+      const l = parseNum(els.l.value);
+      const w = parseNum(els.w.value);
+      const h = parseNum(els.h.value);
+      const kg = (l * w * h) / 6000;
+      const formatted = Number(kg.toFixed(3));
+      out.textContent = `${formatted} kg`;
+      formula.textContent = `${l} × ${w} × ${h} ÷ 6000 = ${formatted}`;
+    }
+
+    ids.forEach(id => els[id].addEventListener('input', calc));
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      ids.forEach(id => els[id].value = '');
+      calc();
+      els.l.focus();
+    });
+  </script>
+</body>
+</html>
